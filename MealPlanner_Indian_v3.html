@@ -1,0 +1,1129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🍛 Indian Meal Planner</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --saffron: #FF6B00;
+    --turmeric: #F5A623;
+    --deep-red: #C0392B;
+    --cardamom: #2C1810;
+    --cream: #FFF8F0;
+    --masala: #8B4513;
+    --leaf: #2D6A4F;
+    --gold: #D4AF37;
+    --bg: #1A0A00;
+    --card-bg: #2A1200;
+    --border: rgba(245,166,35,0.25);
+    --text-dim: #C8A882;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Poppins', sans-serif;
+    background: var(--bg);
+    color: var(--cream);
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-image:
+      radial-gradient(ellipse at 10% 20%, rgba(255,107,0,0.08) 0%, transparent 50%),
+      radial-gradient(ellipse at 90% 80%, rgba(192,57,43,0.08) 0%, transparent 50%),
+      url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23F5A623' fill-opacity='0.03'%3E%3Cpath d='M30 0 L60 30 L30 60 L0 30Z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+
+  /* Decorative top border */
+  .top-bar {
+    height: 4px;
+    background: linear-gradient(90deg, var(--deep-red), var(--saffron), var(--turmeric), var(--gold), var(--saffron), var(--deep-red));
+    background-size: 200% 100%;
+    animation: shimmer 3s linear infinite;
+  }
+  @keyframes shimmer { 0%{background-position:200% 0} 100%{background-position:-200% 0} }
+
+  .container { max-width: 700px; margin: 0 auto; padding: 0 16px 40px; }
+
+  /* Header */
+  header { text-align: center; padding: 36px 0 20px; position: relative; }
+  .header-mandala {
+    font-size: 52px;
+    animation: floatIcon 4s ease-in-out infinite;
+    display: block;
+    filter: drop-shadow(0 0 20px rgba(255,107,0,0.5));
+  }
+  @keyframes floatIcon { 0%,100%{transform:translateY(0)} 50%{transform:translateY(-8px)} }
+
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(26px, 6vw, 40px);
+    font-weight: 900;
+    background: linear-gradient(135deg, var(--turmeric), var(--saffron), var(--gold));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+    letter-spacing: -0.5px;
+    margin: 8px 0 4px;
+  }
+  .subtitle {
+    color: var(--text-dim);
+    font-size: 13px;
+    font-weight: 300;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  /* Date */
+  .date-bar {
+    text-align: center;
+    padding: 10px 20px;
+    background: rgba(245,166,35,0.08);
+    border: 1px solid var(--border);
+    border-radius: 50px;
+    margin: 16px auto;
+    width: fit-content;
+    font-size: 13px;
+    color: var(--turmeric);
+    letter-spacing: 0.5px;
+    font-weight: 500;
+  }
+
+  /* Mode Selector */
+  .mode-wrap {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 18px 20px;
+    margin: 20px 0;
+  }
+  .mode-label {
+    font-size: 11px;
+    font-weight: 600;
+    color: var(--text-dim);
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 12px;
+    display: block;
+  }
+  .mode-tabs {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+  .mode-tab {
+    padding: 8px 14px;
+    border-radius: 50px;
+    border: 1.5px solid var(--border);
+    background: transparent;
+    color: var(--text-dim);
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    cursor: pointer;
+    transition: all 0.2s;
+    font-weight: 500;
+  }
+  .mode-tab:hover { border-color: var(--saffron); color: var(--saffron); }
+  .mode-tab.active {
+    background: linear-gradient(135deg, var(--saffron), var(--turmeric));
+    border-color: transparent;
+    color: white;
+    font-weight: 600;
+    box-shadow: 0 4px 15px rgba(255,107,0,0.3);
+  }
+
+  /* Week view toggle */
+  .view-toggle {
+    display: flex;
+    gap: 10px;
+    justify-content: center;
+    margin: 0 0 20px;
+  }
+  .view-btn {
+    padding: 7px 20px;
+    border-radius: 50px;
+    border: 1.5px solid var(--border);
+    background: transparent;
+    color: var(--text-dim);
+    font-family: 'Poppins', sans-serif;
+    font-size: 12px;
+    cursor: pointer;
+    font-weight: 500;
+    transition: all 0.2s;
+  }
+  .view-btn.active { background: rgba(245,166,35,0.15); border-color: var(--turmeric); color: var(--turmeric); }
+
+  /* Meal Cards */
+  .meals-grid { display: flex; flex-direction: column; gap: 14px; }
+
+  .meal-card {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 18px;
+    padding: 18px 20px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.3s ease;
+    animation: slideIn 0.4s ease both;
+  }
+  @keyframes slideIn { from{opacity:0;transform:translateY(12px)} to{opacity:1;transform:translateY(0)} }
+  .meal-card:nth-child(1){animation-delay:0.05s}
+  .meal-card:nth-child(2){animation-delay:0.1s}
+  .meal-card:nth-child(3){animation-delay:0.15s}
+  .meal-card:nth-child(4){animation-delay:0.2s}
+
+  .meal-card::before {
+    content: '';
+    position: absolute;
+    left: 0; top: 0; bottom: 0;
+    width: 4px;
+    border-radius: 18px 0 0 18px;
+  }
+  .meal-card.breakfast::before { background: linear-gradient(to bottom, #FFD700, #FFA500); }
+  .meal-card.lunch::before { background: linear-gradient(to bottom, #FF6B35, #C0392B); }
+  .meal-card.snack::before { background: linear-gradient(to bottom, #56CCF2, #2D9CDB); }
+  .meal-card.dinner::before { background: linear-gradient(to bottom, #6C63FF, #A855F7); }
+
+  .meal-card:hover { border-color: rgba(245,166,35,0.5); transform: translateX(3px); }
+
+  .meal-icon-wrap {
+    width: 50px; height: 50px; border-radius: 14px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 24px; flex-shrink: 0;
+  }
+  .breakfast .meal-icon-wrap { background: rgba(255,215,0,0.12); }
+  .lunch .meal-icon-wrap { background: rgba(255,107,53,0.12); }
+  .snack .meal-icon-wrap { background: rgba(86,204,242,0.12); }
+  .dinner .meal-icon-wrap { background: rgba(108,99,255,0.12); }
+
+  .meal-info { flex: 1; min-width: 0; }
+  .meal-type {
+    font-size: 10px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .breakfast .meal-type { color: #FFD700; }
+  .lunch .meal-type { color: #FF6B35; }
+  .snack .meal-type { color: #56CCF2; }
+  .dinner .meal-type { color: #A855F7; }
+
+  .meal-name {
+    font-family: 'Playfair Display', serif;
+    font-size: 17px;
+    font-weight: 700;
+    color: var(--cream);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .meal-tag {
+    display: inline-block;
+    font-size: 10px;
+    padding: 2px 8px;
+    border-radius: 50px;
+    margin-top: 5px;
+    font-weight: 500;
+    background: rgba(245,166,35,0.12);
+    color: var(--turmeric);
+    border: 1px solid rgba(245,166,35,0.2);
+  }
+
+  .reroll-btn {
+    background: transparent;
+    border: 1.5px solid var(--border);
+    width: 36px; height: 36px;
+    border-radius: 10px;
+    color: var(--text-dim);
+    cursor: pointer;
+    font-size: 15px;
+    display: flex; align-items: center; justify-content: center;
+    transition: all 0.2s;
+    flex-shrink: 0;
+  }
+  .reroll-btn:hover { border-color: var(--saffron); color: var(--saffron); background: rgba(255,107,0,0.08); transform: rotate(45deg); }
+
+  /* Week View */
+  .week-view { display: none; }
+  .week-view.active { display: block; }
+  .day-view.active { display: flex; flex-direction: column; gap: 14px; }
+  .day-view { display: none; }
+
+  .week-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+  .week-table th {
+    padding: 10px 8px;
+    background: rgba(245,166,35,0.1);
+    border: 1px solid var(--border);
+    color: var(--turmeric);
+    font-weight: 600;
+    font-size: 11px;
+    letter-spacing: 1px;
+    text-align: left;
+  }
+  .week-table td {
+    padding: 9px 8px;
+    border: 1px solid rgba(245,166,35,0.1);
+    color: var(--cream);
+    vertical-align: top;
+    line-height: 1.4;
+    font-size: 11.5px;
+  }
+  .week-table tr:nth-child(even) td { background: rgba(255,255,255,0.02); }
+  .week-table tr:hover td { background: rgba(245,166,35,0.05); }
+  .meal-cell-label { color: var(--text-dim); font-size: 10px; font-weight: 600; }
+
+  /* Action buttons */
+  .action-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 24px;
+    justify-content: center;
+  }
+  .btn {
+    padding: 12px 22px;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    font-weight: 600;
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    transition: all 0.2s;
+    letter-spacing: 0.3px;
+  }
+  .btn-primary {
+    background: linear-gradient(135deg, var(--saffron), var(--turmeric));
+    color: white;
+    box-shadow: 0 4px 20px rgba(255,107,0,0.3);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 6px 25px rgba(255,107,0,0.4); }
+  .btn-primary:active { transform: translateY(0); }
+
+  .btn-outline {
+    background: transparent;
+    border: 1.5px solid var(--border);
+    color: var(--text-dim);
+  }
+  .btn-outline:hover { border-color: var(--saffron); color: var(--saffron); background: rgba(255,107,0,0.06); }
+
+  .btn-week {
+    background: rgba(245,166,35,0.1);
+    border: 1.5px solid var(--border);
+    color: var(--turmeric);
+  }
+  .btn-week:hover { background: rgba(245,166,35,0.2); }
+
+  .btn-whatsapp { background: #25D366; color: white; }
+  .btn-whatsapp:hover { background: #1EBE57; transform: translateY(-2px); }
+
+  /* Toast */
+  .toast {
+    position: fixed; bottom: 24px; left: 50%; transform: translateX(-50%) translateY(80px);
+    background: var(--leaf); color: white;
+    padding: 10px 22px; border-radius: 50px;
+    font-size: 13px; font-weight: 500;
+    transition: transform 0.3s ease;
+    z-index: 999;
+    pointer-events: none;
+  }
+  .toast.show { transform: translateX(-50%) translateY(0); }
+
+  /* Divider */
+  .ornament {
+    text-align: center; color: var(--border); font-size: 20px;
+    margin: 28px 0 20px;
+    letter-spacing: 8px;
+  }
+
+  /* Spin animation on generate */
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .spinning { animation: spin 0.5s linear; }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px;
+    color: var(--turmeric);
+    font-weight: 700;
+    margin-bottom: 14px;
+    display: flex; align-items: center; gap: 8px;
+  }
+
+  footer {
+    text-align: center;
+    margin-top: 40px;
+    color: rgba(200,168,130,0.35);
+    font-size: 11px;
+    letter-spacing: 1px;
+  }
+
+  @media(max-width:480px) {
+    .week-table { font-size: 10.5px; }
+    .week-table th, .week-table td { padding: 7px 5px; }
+  }
+</style>
+</head>
+<body>
+<div class="top-bar"></div>
+<div class="container">
+
+  <header>
+    <span class="header-mandala">&#x1FA94;</span>
+    <h1>Indian Meal Planner</h1>
+    <p class="subtitle">घर का खाना &middot; Home Kitchen</p>
+  </header>
+
+  <div class="date-bar" id="currentDate">&#x1F4C5; Loading...</div>
+
+  <div class="mode-wrap">
+    <span class="mode-label">&#x1F37D;&#xFE0F; Cuisine Style</span>
+    <div class="mode-tabs" id="modeTabs">
+      <button class="mode-tab active" id="tab-indian">&#x1F336;&#xFE0F; Indian</button>
+      <button class="mode-tab" id="tab-continental">&#x1F957; Continental</button>
+      <button class="mode-tab" id="tab-royal">&#x1F451; Indian Royal</button>
+      <button class="mode-tab" id="tab-heritage">&#x1F3FA; Heritage/Regional</button>
+      <button class="mode-tab" id="tab-healthy">&#x1F966; Healthy/Satvik</button>
+      <button class="mode-tab" id="tab-street">&#x1F6FA; Street Fusion</button>
+    </div>
+  </div>
+
+  <div class="view-toggle">
+    <button class="view-btn active" id="btnDayView">&#x1F4CB; Today's Menu</button>
+    <button class="view-btn" id="btnWeekView">&#x1F4C5; Weekly Plan</button>
+  </div>
+
+  <div class="day-view active" id="dayView">
+    <div class="section-title">&#x1F305; Today's Meals</div>
+    <div class="meals-grid" id="mealsGrid"></div>
+    <div class="action-row">
+      <button class="btn btn-primary" id="btnGenerate">
+        <span id="generateIcon">&#x1F504;</span> Generate Menu
+      </button>
+      <button class="btn btn-week" id="btnPlanWeek">&#x1F4C5; Plan Full Week</button>
+      <button class="btn btn-whatsapp" id="btnWhatsApp">&#x1F4E4; WhatsApp</button>
+      <button class="btn btn-outline" id="btnCopy">&#x1F4CB; Copy</button>
+    </div>
+  </div>
+
+  <div class="week-view" id="weekView">
+    <div class="section-title">&#x1F4C5; Weekly Meal Plan</div>
+    <div style="overflow-x:auto;">
+      <table class="week-table" id="weekTable">
+        <thead>
+          <tr>
+            <th>Day</th>
+            <th>&#x1F963; Breakfast</th>
+            <th>&#x1F35B; Lunch</th>
+            <th>&#x2615; Snack</th>
+            <th>&#x1F319; Dinner</th>
+          </tr>
+        </thead>
+        <tbody id="weekBody"></tbody>
+      </table>
+    </div>
+    <div class="action-row">
+      <button class="btn btn-primary" id="btnRegenWeek">&#x1F504; Regenerate Week</button>
+      <button class="btn btn-whatsapp" id="btnShareWeek">&#x1F4E4; Share Week</button>
+      <button class="btn btn-outline" id="btnCopyWeek">&#x1F4CB; Copy Week</button>
+    </div>
+  </div>
+
+  <div class="ornament">&#x2726; &#x2726; &#x2726;</div>
+  <footer>Made with &#x2764;&#xFE0F; for the Indian Kitchen</footer>
+</div>
+
+<div class="toast" id="toast">Copied!</div>
+
+
+<script>
+// =============================================================
+// MEAL DATABASE
+// =============================================================
+const mealDB = {
+  indian: {
+    breakfast: [
+      { name: "Chura Dahi", tag: "Light" },
+      { name: "Aloo Paratha with Curd", tag: "Filling" },
+      { name: "Masala Dosa", tag: "South Indian" },
+      { name: "Idli Sambhar", tag: "South Indian" },
+      { name: "Poha with Peanuts", tag: "Light" },
+      { name: "Upma with Coconut Chutney", tag: "Quick" },
+      { name: "Chole Bhature", tag: "Heavy" },
+      { name: "Uttapam with Chutney", tag: "South Indian" },
+      { name: "Sabudana Khichdi", tag: "Fasting" },
+      { name: "Paneer Bhurji with Paratha", tag: "Protein" },
+      { name: "Moong Dal Chilla", tag: "Healthy" },
+      { name: "Methi Thepla with Pickle", tag: "Gujarati" },
+      { name: "Besan Chilla with Mint Chutney", tag: "Quick" },
+      { name: "Poori Sabji", tag: "Festive" },
+      { name: "Rava Idli", tag: "Quick" },
+      { name: "Bread Aloo Sabji", tag: "Quick" },
+      { name: "Banana Sheera (Halwa)", tag: "Sweet" },
+      { name: "Misal Pav", tag: "Maharashtrian" },
+      { name: "Pongal with Sambhar", tag: "South Indian" },
+      { name: "Dhokla with Green Chutney", tag: "Gujarati" },
+      { name: "Oats Poha", tag: "Healthy" },
+      { name: "Sprouts Upma", tag: "Healthy" },
+      { name: "Millet Dosa with Sambhar", tag: "Healthy" },
+      { name: "Akki Roti", tag: "Karnataka" },
+      { name: "Veg Frankie", tag: "Street Style" },
+      { name: "Cabbage Paratha with Curd", tag: "Filling" },
+      { name: "Spinach Idli with Chutney", tag: "Healthy" },
+      { name: "Sweet Corn Upma", tag: "Light" },
+    ],
+    lunch: [
+      { name: "Rajma Chawal with Salad", tag: "Comfort" },
+      { name: "Dal Tadka with Jeera Rice", tag: "Classic" },
+      { name: "Vegetable Biryani with Raita", tag: "Festive" },
+      { name: "Palak Paneer with Roti", tag: "Protein" },
+      { name: "Sambar Rice with Papad", tag: "South Indian" },
+      { name: "Khichdi with Ghee & Papad", tag: "Light" },
+      { name: "Moringa Sabzi with Dal & Rice", tag: "Healthy" },
+      { name: "Chana Masala with Bhature", tag: "Punjabi" },
+      { name: "Kadhi Pakora with Rice", tag: "Comfort" },
+      { name: "Baingan Bharta with Roti", tag: "Smoky" },
+      { name: "Bhindi Masala with Roti", tag: "Classic" },
+      { name: "Veg Pulao with Raita", tag: "Light" },
+      { name: "Dal Makhani with Rice", tag: "Rich" },
+      { name: "Malai Kofta with Naan", tag: "Rich" },
+      { name: "Lemon Rice with Fryums", tag: "South Indian" },
+      { name: "Dum Aloo with Roti", tag: "Kashmiri" },
+      { name: "Aloo Gobi with Roti", tag: "Classic" },
+      { name: "Broccoli & Aloo Sabzi with Dal", tag: "Healthy" },
+      { name: "Mix Veg Handi with Roti", tag: "Comfort" },
+      { name: "Paneer Do Pyaza with Roti", tag: "Punjabi" },
+      { name: "Kashmiri Pulao", tag: "Kashmiri" },
+      { name: "Pindi Chole with Kulcha", tag: "Punjabi" },
+      { name: "Veg Kurma with Parotta", tag: "South Indian" },
+      { name: "Curd Rice with Pickle", tag: "Light" },
+      { name: "Mushroom Masala with Roti", tag: "Earthy" },
+      { name: "Lauki Dal with Roti & Rice", tag: "Light" },
+      { name: "Paneer Tikka Masala with Naan", tag: "Rich" },
+      { name: "Dal Palak with Jeera Rice", tag: "Healthy" },
+    ],
+    snack: [
+      { name: "Masala Chai with Mathri", tag: "Classic" },
+      { name: "Chai & Pakora", tag: "Monsoon" },
+      { name: "Lassi (Sweet/Salted)", tag: "Refreshing" },
+      { name: "Nimbu Pani", tag: "Refreshing" },
+      { name: "Chana Chaat", tag: "Street" },
+      { name: "Aloo Tikki Chaat", tag: "Street" },
+      { name: "Murmure Chaat", tag: "Light" },
+      { name: "Banana & Peanut Butter", tag: "Healthy" },
+      { name: "Roasted Makhana", tag: "Healthy" },
+      { name: "Samosa with Imli Chutney", tag: "Classic" },
+      { name: "Dhokla with Hari Chutney", tag: "Gujarati" },
+      { name: "Fruit Chaat with Chaat Masala", tag: "Healthy" },
+      { name: "Bread Pakora", tag: "Comfort" },
+      { name: "Peanut & Jaggery", tag: "Traditional" },
+    ],
+    dinner: [
+      // Parathas (will be picked one per night, not all together)
+      { name: "Aloo Paratha with Imli Chutney & Curd", tag: "Paratha Night", group: "paratha" },
+      { name: "Paneer Paratha with Imli Chutney & Butter", tag: "Paratha Night", group: "paratha" },
+      { name: "Gobhi Paratha with Imli Chutney & Raita", tag: "Paratha Night", group: "paratha" },
+      { name: "Pyaz Paratha with Imli Chutney & Curd", tag: "Paratha Night", group: "paratha" },
+      { name: "Mooli Paratha with Imli Chutney", tag: "Paratha Night", group: "paratha" },
+      // Regular dinners
+      { name: "Paneer Butter Masala with Naan", tag: "Rich" },
+      { name: "Dal Makhani with Tandoori Roti", tag: "Classic" },
+      { name: "Vegetable Biryani with Raita", tag: "Festive" },
+      { name: "Palak Paneer with Jeera Rice", tag: "Healthy" },
+      { name: "Kadai Paneer with Roti", tag: "Punjabi" },
+      { name: "Malai Kofta with Paratha", tag: "Rich" },
+      { name: "Aloo Matar with Chapati", tag: "Light" },
+      { name: "Rajma Masala with Rice", tag: "Comfort" },
+      { name: "Broccoli Stir Fry with Dal & Roti", tag: "Healthy" },
+      { name: "Baingan Bharta with Roti", tag: "Smoky" },
+      { name: "Chana Masala with Puri", tag: "Classic" },
+      { name: "Methi Malai Paneer with Roti", tag: "Creamy" },
+      { name: "Veg Kurma with Appam", tag: "South Indian" },
+      { name: "Mix Veg Curry with Roti", tag: "Comfort" },
+      { name: "Stuffed Kulcha with Chole", tag: "Punjabi" },
+      { name: "Veg Seekh Kebab with Mint Chutney", tag: "Starter Style" },
+      { name: "Gatte ki Sabzi with Bajra Roti", tag: "Rajasthani" },
+      { name: "Lauki Kofta with Roti", tag: "Light" },
+      { name: "Bhindi Do Pyaza with Roti", tag: "Classic" },
+      { name: "Moringa Curry with Roti & Rice", tag: "Healthy" },
+      { name: "Mushroom Do Pyaza with Roti", tag: "Earthy" },
+      { name: "Mix Dal Fry with Jeera Rice", tag: "Comfort" },
+      { name: "Paneer Pasanda with Butter Naan", tag: "Rich" },
+    ]
+  },
+  continental: {
+    breakfast: [
+      { name: "Avocado Toast with Poached Egg", tag: "Trending" },
+      { name: "Pancakes with Maple Syrup", tag: "Sweet" },
+      { name: "Smoothie Bowl with Granola", tag: "Healthy" },
+      { name: "French Toast with Berries", tag: "Classic" },
+      { name: "Veggie Omelette", tag: "Protein" },
+      { name: "Greek Yogurt Parfait", tag: "Light" },
+      { name: "Croissant & Coffee", tag: "European" },
+      { name: "Cereal with Milk & Fruits", tag: "Quick" },
+      { name: "Bagel with Cream Cheese", tag: "American" },
+      { name: "Overnight Oats", tag: "Healthy" },
+    ],
+    lunch: [
+      { name: "Caesar Salad with Garlic Bread", tag: "Classic" },
+      { name: "Veggie Pasta Primavera", tag: "Italian" },
+      { name: "Grilled Cheese & Tomato Soup", tag: "Comfort" },
+      { name: "Mushroom Risotto", tag: "Italian" },
+      { name: "Stuffed Bell Peppers", tag: "Healthy" },
+      { name: "Margherita Flatbread", tag: "Italian" },
+      { name: "Vegetable Quiche", tag: "French" },
+      { name: "Buddha Bowl with Tahini", tag: "Healthy" },
+      { name: "Caprese Salad with Bruschetta", tag: "Italian" },
+      { name: "Pesto Pasta with Cherry Tomatoes", tag: "Italian" },
+    ],
+    snack: [
+      { name: "Hummus with Pita Chips", tag: "Mediterranean" },
+      { name: "Fruit & Cheese Plate", tag: "Classic" },
+      { name: "Veggie Sticks with Ranch Dip", tag: "Light" },
+      { name: "Chocolate Mousse Cup", tag: "Dessert" },
+      { name: "Bruschetta Bites", tag: "Italian" },
+      { name: "Coffee & Cookie", tag: "Simple" },
+    ],
+    dinner: [
+      { name: "Vegetable Lasagna", tag: "Italian" },
+      { name: "Mushroom Stroganoff with Pasta", tag: "Russian" },
+      { name: "Veggie Burger with Fries", tag: "American" },
+      { name: "Baked Ratatouille", tag: "French" },
+      { name: "Penne Arrabiata", tag: "Italian" },
+      { name: "Eggplant Parmesan", tag: "Italian" },
+      { name: "Vegetable Pot Pie", tag: "British" },
+      { name: "Stuffed Portobello Mushroom", tag: "Gourmet" },
+      { name: "Margherita Pizza", tag: "Italian" },
+      { name: "Mediterranean Grain Bowl", tag: "Healthy" },
+    ]
+  },
+  royal: {
+    breakfast: [
+      { name: "Shahi Poha with Saffron & Dry Fruits", tag: "Royal" },
+      { name: "Kesar Lassi with Pistachio", tag: "Nawabi" },
+      { name: "Daulat ki Chaat", tag: "Delhi Royal" },
+      { name: "Shahi Tukda", tag: "Mughal" },
+      { name: "Malai Toast with Honey", tag: "Rich" },
+      { name: "Badam Halwa with Puri", tag: "Festive" },
+      { name: "Moong Dal Halwa & Bread", tag: "Rajasthani" },
+      { name: "Kesar Kheer with Dry Fruits", tag: "Sweet" },
+      { name: "Mava Paratha with Mishri", tag: "Rajput" },
+    ],
+    lunch: [
+      { name: "Dum Biryani (Awadhi) with Raita", tag: "Lucknowi" },
+      { name: "Shahi Paneer with Kesar Naan", tag: "Mughal" },
+      { name: "Nawabi Korma with Warqi Paratha", tag: "Nawabi" },
+      { name: "Laal Maas with Bajra Roti", tag: "Rajasthani" },
+      { name: "Raan Platter with Mint Chutney", tag: "Mughal" },
+      { name: "Nihari with Sheermal Bread", tag: "Mughal" },
+      { name: "Paneer Makhni Dum with Naan", tag: "Rich" },
+      { name: "Dal Bukhara with Tandoori Roti", tag: "Signature" },
+      { name: "Kofta Curry with Saffron Rice", tag: "Awadhi" },
+      { name: "Murgh Musallam with Pulao", tag: "Mughal" },
+    ],
+    snack: [
+      { name: "Kesar Thandai", tag: "Royal" },
+      { name: "Warqi Samosa with Imli", tag: "Nawabi" },
+      { name: "Gilori Paan & Saunf", tag: "Traditional" },
+      { name: "Shahi Sharbat with Rose", tag: "Refreshing" },
+      { name: "Mawa Barfi", tag: "Sweet" },
+    ],
+    dinner: [
+      { name: "Gosht Biryani with Mirchi Shorba", tag: "Mughal" },
+      { name: "Butter Chicken with Garlic Naan", tag: "Classic Royal" },
+      { name: "Chicken Rezala with Pulao", tag: "Bengali Royal" },
+      { name: "Rajasthani Dal Baati Churma", tag: "Rajasthani" },
+      { name: "Paneer Kali Mirch with Naan", tag: "Mughal" },
+      { name: "Malai Kofta Biryani", tag: "Rich" },
+      { name: "Shahi Vegetable Korma with Paratha", tag: "Mughal" },
+      { name: "Dumpukht Gosht with Roti", tag: "Awadhi" },
+      { name: "Paneer Zafrani with Kesar Rice", tag: "Festive" },
+    ]
+  },
+  heritage: {
+    breakfast: [
+      { name: "Misal Pav (Kolhapuri)", tag: "Maharashtrian" },
+      { name: "Pesarattu with Ginger Chutney", tag: "Andhra" },
+      { name: "Kachori with Aloo Sabzi", tag: "Rajasthani" },
+      { name: "Akki Roti with Ghee", tag: "Karnataka" },
+      { name: "Aloo Puri (Bengali Luchi)", tag: "Bengali" },
+      { name: "Appam with Kadala Curry", tag: "Kerala" },
+      { name: "Thalipeeth with Dahi", tag: "Maharashtrian" },
+      { name: "Gulgule with Dahi", tag: "Uttarakhandi" },
+      { name: "Meethi Poori with Halwa", tag: "Bihari" },
+    ],
+    lunch: [
+      { name: "Sarson da Saag with Makki Roti & Lassi", tag: "Punjabi" },
+      { name: "Dal Baati with Churma", tag: "Rajasthani" },
+      { name: "Litti Chokha", tag: "Bihari" },
+      { name: "Kosha Mangsho with Luchi", tag: "Bengali" },
+      { name: "Malvani Fish Curry with Rice", tag: "Coastal" },
+      { name: "Avial with Rice", tag: "Kerala" },
+      { name: "Hyderabadi Haleem with Bread", tag: "Deccani" },
+      { name: "Kashmiri Dum Aloo with Rogni Naan", tag: "Kashmiri" },
+      { name: "Gongura Mutton with Rice", tag: "Andhra" },
+    ],
+    snack: [
+      { name: "Jowar Bhakri with Thecha", tag: "Maharashtrian" },
+      { name: "Chanachur Mix", tag: "Bengali" },
+      { name: "Chakli with Chai", tag: "Traditional" },
+      { name: "Gondhoraj Lemon Sherbet", tag: "Bengali" },
+      { name: "Sugarcane Juice", tag: "Classic" },
+    ],
+    dinner: [
+      { name: "Laal Maas with Bajra Roti", tag: "Rajasthani" },
+      { name: "Mutton Nihari with Sheermal", tag: "Mughal" },
+      { name: "Chicken Chettinad with Parotta", tag: "Tamil" },
+      { name: "Appam with Veg Stew", tag: "Kerala" },
+      { name: "Bisi Bele Bath with Raita", tag: "Karnataka" },
+      { name: "Murungakkai Sambar with Rice", tag: "Tamil" },
+      { name: "Goan Fish Curry with Rice", tag: "Goan" },
+      { name: "Bengali Macher Jhol with Rice", tag: "Bengali" },
+      { name: "Paya Soup with Roti", tag: "Traditional" },
+    ]
+  },
+  healthy: {
+    breakfast: [
+      { name: "Sprouted Moong Salad", tag: "Raw" },
+      { name: "Oats Idli with Chutney", tag: "Light" },
+      { name: "Ragi Dosa with Sambhar", tag: "Nutritious" },
+      { name: "Banana & Walnut Smoothie", tag: "Energising" },
+      { name: "Overnight Oats with Chia", tag: "Fitness" },
+      { name: "Flaxseed Chutney with Jowar Roti", tag: "Satvik" },
+      { name: "Vegetable Daliya (Porridge)", tag: "Light" },
+      { name: "Millet Porridge with Jaggery", tag: "Nutritious" },
+      { name: "Fruit Bowl with Honey Yogurt", tag: "Fresh" },
+    ],
+    lunch: [
+      { name: "Quinoa Khichdi with Ghee", tag: "Superfood" },
+      { name: "Moringa Dal with Brown Rice", tag: "Nutritious" },
+      { name: "Jowar Roti with Bhindi Sabzi", tag: "Satvik" },
+      { name: "Broccoli & Paneer Stir Fry with Roti", tag: "Protein" },
+      { name: "Cucumber Raita with Moong Dal", tag: "Light" },
+      { name: "Palak Dal with Millet Roti", tag: "Iron Rich" },
+      { name: "Steamed Veg with Curd Rice", tag: "Light" },
+      { name: "Lauki Soup & Roti", tag: "Detox" },
+      { name: "Raw Papaya Sabzi with Roti", tag: "Satvik" },
+    ],
+    snack: [
+      { name: "Roasted Chana & Jaggery", tag: "Classic" },
+      { name: "Amla Juice", tag: "Immunity" },
+      { name: "Flaxseed & Nuts Mix", tag: "Healthy" },
+      { name: "Steamed Corn with Lemon", tag: "Light" },
+      { name: "Coconut Water", tag: "Hydrating" },
+    ],
+    dinner: [
+      { name: "Methi Thepla with Raita", tag: "Light" },
+      { name: "Lauki Kofta with Jowar Roti", tag: "Light" },
+      { name: "Moong Dal Khichdi with Ghee", tag: "Detox" },
+      { name: "Steamed Broccoli Sabzi with Dal", tag: "Nutritious" },
+      { name: "Palak Soup with Brown Rice", tag: "Iron Rich" },
+      { name: "Satvik Sabzi Platter with Roti", tag: "Satvik" },
+      { name: "Bajra Khichdi with Pickle", tag: "Winter" },
+      { name: "Veg Clear Soup with Multigrain Bread", tag: "Light" },
+    ]
+  },
+  street: {
+    breakfast: [
+      { name: "Kachori Sabzi (Street Style)", tag: "Street" },
+      { name: "Pav Bhaji Masala Omelette", tag: "Fusion" },
+      { name: "Mumbai Sandwich Toast", tag: "Mumbai" },
+      { name: "Frankie Roll with Green Chutney", tag: "Street" },
+      { name: "Momos with Spicy Sauce", tag: "North Indian" },
+      { name: "Aloo Tikki Chole", tag: "Delhi" },
+    ],
+    lunch: [
+      { name: "Pav Bhaji with Extra Butter", tag: "Mumbai" },
+      { name: "Chole Kulche (Delhi Style)", tag: "Delhi" },
+      { name: "Veg Hakka Noodles with Manchurian", tag: "Indo-Chinese" },
+      { name: "Paneer Tikka Wrap", tag: "Fusion" },
+      { name: "Tawa Pulao", tag: "Mumbai" },
+      { name: "Vada Pav with Garlic Chutney", tag: "Mumbai" },
+      { name: "Kathi Roll Platter", tag: "Kolkata" },
+      { name: "Dahi Puri Chaat Thali", tag: "Street" },
+    ],
+    snack: [
+      { name: "Pani Puri (Golgappa)", tag: "Street Classic" },
+      { name: "Dahi Bhalla Chaat", tag: "Delhi" },
+      { name: "Bhel Puri", tag: "Mumbai" },
+      { name: "Sev Puri", tag: "Mumbai" },
+      { name: "Corn Chaat with Lime", tag: "Street" },
+      { name: "Kulfi Falooda", tag: "Dessert" },
+    ],
+    dinner: [
+      { name: "Tawa Paneer with Roti", tag: "Street" },
+      { name: "Veg Biryani (Dhaba Style)", tag: "Dhaba" },
+      { name: "Rumali Roti with Mix Veg Curry", tag: "Dhaba" },
+      { name: "Paratha Platter with Pickle & Curd", tag: "Dhaba" },
+      { name: "Veg Seekh Kebab with Naan", tag: "BBQ" },
+      { name: "Egg Bhurji with Pav", tag: "Mumbai" },
+      { name: "Chole Bhature (Dinner Style)", tag: "Delhi" },
+      { name: "Kadhai Paneer Dhaba Style with Laccha Paratha", tag: "Dhaba" },
+    ]
+  }
+};
+
+// =============================================================
+// SEEDED RANDOM — unique per day, no server needed
+// =============================================================
+function seededRand(seed) {
+  var s = (seed >>> 0);
+  s ^= s << 13; s ^= s >> 17; s ^= s << 5;
+  return (s >>> 0) / 4294967296;
+}
+function strHash(str) {
+  var h = 2166136261;
+  for (var i = 0; i < str.length; i++) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619) >>> 0;
+  }
+  return h;
+}
+function getEpochDay() {
+  var now = new Date();
+  return Math.floor(now.getTime() / 86400000);
+}
+var manualGenCount = 0;
+
+function pickByDate(arr, mode, key, offset) {
+  if (!arr || arr.length === 0) return null;
+  offset = offset || 0;
+  var seed = strHash(getEpochDay() + '_' + mode + '_' + key + '_' + offset + '_' + manualGenCount);
+  var idx = Math.floor(seededRand(seed) * arr.length);
+  return arr[idx] || arr[0];
+}
+
+function getDinner(dinners, mode, dayOffset) {
+  if (!dinners || dinners.length === 0) return { name: 'Dal & Roti', tag: 'Classic' };
+  var parathas = dinners.filter(function(d) { return d.group === 'paratha'; });
+  var nonParatha = dinners.filter(function(d) { return d.group !== 'paratha'; });
+  if (parathas.length === 0) {
+    return pickByDate(dinners, mode, 'dinner', dayOffset) || dinners[0];
+  }
+  var pSeed = strHash(getEpochDay() + '_paratha_' + mode + '_' + dayOffset + '_' + manualGenCount);
+  var isParathaDay = seededRand(pSeed) < 0.3;
+  if (isParathaDay && parathas.length > 0) {
+    return pickByDate(parathas, mode, 'paratha', dayOffset) || parathas[0];
+  }
+  var pool = nonParatha.length > 0 ? nonParatha : dinners;
+  return pickByDate(pool, mode, 'dinner', dayOffset) || pool[0];
+}
+
+function generateSingleDay(mode, dayOffset) {
+  dayOffset = dayOffset || 0;
+  var m = mealDB[mode];
+  if (!m) return { breakfast:{name:'—',tag:''}, lunch:{name:'—',tag:''}, snack:{name:'—',tag:''}, dinner:{name:'—',tag:''} };
+  return {
+    breakfast: pickByDate(m.breakfast, mode, 'breakfast', dayOffset) || m.breakfast[0],
+    lunch:     pickByDate(m.lunch,     mode, 'lunch',     dayOffset) || m.lunch[0],
+    snack:     pickByDate(m.snack,     mode, 'snack',     dayOffset) || m.snack[0],
+    dinner:    getDinner(m.dinner, mode, dayOffset)
+  };
+}
+
+// =============================================================
+// STATE
+// =============================================================
+var currentMode = 'indian';
+var weekPlan = null;
+var currentDay = null;
+
+// =============================================================
+// RENDER
+// =============================================================
+var MEAL_SLOTS = [
+  { key: 'breakfast', label: 'Breakfast', cls: 'breakfast', icon: '&#x1F963;' },
+  { key: 'lunch',     label: 'Lunch',     cls: 'lunch',     icon: '&#x1F35B;' },
+  { key: 'snack',     label: 'Snack',     cls: 'snack',     icon: '&#x2615;'  },
+  { key: 'dinner',    label: 'Dinner',    cls: 'dinner',    icon: '&#x1F319;' }
+];
+
+function renderDayMeals(day) {
+  currentDay = day;
+  var grid = document.getElementById('mealsGrid');
+  if (!grid) return;
+  grid.innerHTML = '';
+  MEAL_SLOTS.forEach(function(m) {
+    var item = (day && day[m.key]) ? day[m.key] : { name: '—', tag: '' };
+    var card = document.createElement('div');
+    card.className = 'meal-card ' + m.cls;
+    card.setAttribute('data-key', m.key);
+    card.innerHTML =
+      '<div class="meal-icon-wrap">' + m.icon + '</div>' +
+      '<div class="meal-info">' +
+        '<div class="meal-type">' + m.label + '</div>' +
+        '<div class="meal-name">' + (item.name || '—') + '</div>' +
+        '<span class="meal-tag">' + (item.tag || '') + '</span>' +
+      '</div>' +
+      '<button class="reroll-btn" data-meal="' + m.key + '" title="Shuffle">&#x21BB;</button>';
+    grid.appendChild(card);
+  });
+}
+
+function setDateBar() {
+  var el = document.getElementById('currentDate');
+  if (!el) return;
+  try {
+    var opts = { weekday: 'long', year: 'numeric', month: 'long', day: 'numeric' };
+    el.textContent = new Date().toLocaleDateString('en-IN', opts);
+  } catch(e) {
+    el.textContent = new Date().toDateString();
+  }
+}
+
+function generateMenu(isManual) {
+  if (isManual) manualGenCount++;
+  var icon = document.getElementById('generateIcon');
+  if (icon) {
+    icon.style.display = 'inline-block';
+    icon.style.transition = 'transform 0.5s';
+    icon.style.transform = 'rotate(360deg)';
+    setTimeout(function() { icon.style.transform = 'rotate(0deg)'; }, 500);
+  }
+  var day = generateSingleDay(currentMode, 0);
+  renderDayMeals(day);
+  weekPlan = null;
+}
+
+// =============================================================
+// WEEK
+// =============================================================
+function generateWeek() {
+  var parathaFlags = [false,false,false,false,false,false,false];
+  var indices = [0,1,2,3,4,5,6].slice().sort(function(a,b) {
+    return seededRand(strHash('wk'+getEpochDay()+a+manualGenCount)) -
+           seededRand(strHash('wk'+getEpochDay()+b+manualGenCount));
+  });
+  var count = 0;
+  for (var i = 0; i < indices.length && count < 3; i++) {
+    var idx = indices[i];
+    if (!parathaFlags[idx-1] && !parathaFlags[idx+1]) { parathaFlags[idx] = true; count++; }
+  }
+  var DAYS = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+  weekPlan = DAYS.map(function(day, i) {
+    var d = generateSingleDay(currentMode, i + 10);
+    d.day = day;
+    return d;
+  });
+
+  var tbody = document.getElementById('weekBody');
+  if (!tbody) return;
+  tbody.innerHTML = '';
+  weekPlan.forEach(function(d) {
+    var tr = document.createElement('tr');
+    var bf = d.breakfast || {name:'—',tag:''};
+    var lu = d.lunch     || {name:'—',tag:''};
+    var sn = d.snack     || {name:'—',tag:''};
+    var di = d.dinner    || {name:'—',tag:''};
+    tr.innerHTML =
+      '<td style="font-weight:600;color:var(--turmeric);font-size:12px;">' + d.day.slice(0,3) + '</td>' +
+      '<td>' + bf.name + '<br><span class="meal-cell-label">' + bf.tag + '</span></td>' +
+      '<td>' + lu.name + '<br><span class="meal-cell-label">' + lu.tag + '</span></td>' +
+      '<td>' + sn.name + '<br><span class="meal-cell-label">' + sn.tag + '</span></td>' +
+      '<td>' + di.name + '<br><span class="meal-cell-label">' + di.tag + '</span></td>';
+    tbody.appendChild(tr);
+  });
+  switchView('week');
+}
+
+function switchView(v) {
+  var dayView  = document.getElementById('dayView');
+  var weekView = document.getElementById('weekView');
+  var btnDay   = document.getElementById('btnDayView');
+  var btnWeek  = document.getElementById('btnWeekView');
+  if (v === 'day') {
+    dayView.classList.add('active');    weekView.classList.remove('active');
+    btnDay.classList.add('active');     btnWeek.classList.remove('active');
+  } else {
+    if (!weekPlan) generateWeek();
+    dayView.classList.remove('active'); weekView.classList.add('active');
+    btnDay.classList.remove('active');  btnWeek.classList.add('active');
+  }
+}
+
+// =============================================================
+// SHARE
+// =============================================================
+function getCurrentMealsText() {
+  var d = currentDay || {};
+  var bf = (d.breakfast || {}).name || '—';
+  var lu = (d.lunch     || {}).name || '—';
+  var sn = (d.snack     || {}).name || '—';
+  var di = (d.dinner    || {}).name || '—';
+  var date = (document.getElementById('currentDate') || {}).textContent || '';
+  return { bf:bf, lu:lu, sn:sn, di:di, date:date };
+}
+
+function shareWhatsApp() {
+  var m = getCurrentMealsText();
+  var text = m.date + '\n\nBreakfast: ' + m.bf + '\nLunch: ' + m.lu + '\nSnack: ' + m.sn + '\nDinner: ' + m.di + '\n\n— Indian Meal Planner';
+  var url = 'https://wa.me/?text=' + encodeURIComponent(text);
+  window.open(url, '_blank');
+}
+
+function copyMenu() {
+  var m = getCurrentMealsText();
+  var text = m.date + '\n\nBreakfast: ' + m.bf + '\nLunch: ' + m.lu + '\nSnack: ' + m.sn + '\nDinner: ' + m.di;
+  copyToClipboard(text, 'Menu copied!');
+}
+
+function shareWeekWhatsApp() {
+  if (!weekPlan) return;
+  var text = 'Weekly Meal Plan\n\n';
+  weekPlan.forEach(function(d) {
+    var bf = (d.breakfast||{}).name||'—';
+    var lu = (d.lunch||{}).name||'—';
+    var sn = (d.snack||{}).name||'—';
+    var di = (d.dinner||{}).name||'—';
+    text += d.day + '\nBreakfast: ' + bf + '\nLunch: ' + lu + '\nSnack: ' + sn + '\nDinner: ' + di + '\n\n';
+  });
+  window.open('https://wa.me/?text=' + encodeURIComponent(text), '_blank');
+}
+
+function copyWeek() {
+  if (!weekPlan) return;
+  var text = 'Weekly Meal Plan\n\n';
+  weekPlan.forEach(function(d) {
+    var bf = (d.breakfast||{}).name||'—';
+    var lu = (d.lunch||{}).name||'—';
+    var sn = (d.snack||{}).name||'—';
+    var di = (d.dinner||{}).name||'—';
+    text += d.day + ': ' + bf + ' | ' + lu + ' | ' + sn + ' | ' + di + '\n';
+  });
+  copyToClipboard(text, 'Week copied!');
+}
+
+function copyToClipboard(text, msg) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(text).then(function() { showToast(msg); }, function() { fallbackCopy(text, msg); });
+  } else {
+    fallbackCopy(text, msg);
+  }
+}
+function fallbackCopy(text, msg) {
+  try {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.focus(); ta.select();
+    document.execCommand('copy');
+    document.body.removeChild(ta);
+    showToast(msg);
+  } catch(e) { showToast('Copy failed — try long-press'); }
+}
+
+function showToast(msg) {
+  var t = document.getElementById('toast');
+  if (!t) return;
+  t.textContent = msg;
+  t.classList.add('show');
+  setTimeout(function() { t.classList.remove('show'); }, 2500);
+}
+
+// =============================================================
+// WIRE UP ALL EVENTS — no inline onclick needed
+// =============================================================
+function wireEvents() {
+  // Mode tabs
+  var modes = ['indian','continental','royal','heritage','healthy','street'];
+  modes.forEach(function(mode) {
+    var btn = document.getElementById('tab-' + mode);
+    if (!btn) return;
+    btn.addEventListener('click', function() {
+      document.querySelectorAll('.mode-tab').forEach(function(b) { b.classList.remove('active'); });
+      btn.classList.add('active');
+      currentMode = mode;
+      manualGenCount = 0;
+      weekPlan = null;
+      generateMenu(false);
+      switchView('day');
+    });
+  });
+
+  // View toggle
+  var bDay = document.getElementById('btnDayView');
+  var bWeek = document.getElementById('btnWeekView');
+  if (bDay) bDay.addEventListener('click', function() { switchView('day'); });
+  if (bWeek) bWeek.addEventListener('click', function() { switchView('week'); });
+
+  // Day view buttons
+  var btnGen = document.getElementById('btnGenerate');
+  if (btnGen) btnGen.addEventListener('click', function() { generateMenu(true); });
+
+  var btnPlan = document.getElementById('btnPlanWeek');
+  if (btnPlan) btnPlan.addEventListener('click', function() { generateWeek(); });
+
+  var btnWA = document.getElementById('btnWhatsApp');
+  if (btnWA) btnWA.addEventListener('click', function() { shareWhatsApp(); });
+
+  var btnCp = document.getElementById('btnCopy');
+  if (btnCp) btnCp.addEventListener('click', function() { copyMenu(); });
+
+  // Week view buttons
+  var btnRW = document.getElementById('btnRegenWeek');
+  if (btnRW) btnRW.addEventListener('click', function() { manualGenCount++; weekPlan=null; generateWeek(); });
+
+  var btnSW = document.getElementById('btnShareWeek');
+  if (btnSW) btnSW.addEventListener('click', function() { shareWeekWhatsApp(); });
+
+  var btnCW = document.getElementById('btnCopyWeek');
+  if (btnCW) btnCW.addEventListener('click', function() { copyWeek(); });
+
+  // Reroll buttons — event delegation on mealsGrid
+  var grid = document.getElementById('mealsGrid');
+  if (grid) {
+    grid.addEventListener('click', function(e) {
+      var btn = e.target.closest('.reroll-btn');
+      if (!btn) return;
+      var mealKey = btn.getAttribute('data-meal');
+      if (!mealKey) return;
+      manualGenCount++;
+      var m = mealDB[currentMode];
+      var item;
+      if (mealKey === 'dinner') {
+        item = getDinner(m.dinner, currentMode, manualGenCount);
+      } else {
+        item = pickByDate(m[mealKey], currentMode, mealKey, manualGenCount);
+      }
+      if (!item) return;
+      if (currentDay) currentDay[mealKey] = item;
+      var card = btn.closest('.meal-card');
+      if (card) {
+        card.querySelector('.meal-name').textContent = item.name;
+        card.querySelector('.meal-tag').textContent = item.tag || '';
+      }
+      btn.style.transform = 'rotate(360deg)';
+      setTimeout(function() { btn.style.transform = ''; }, 400);
+    });
+  }
+}
+
+// =============================================================
+// INIT — safe for all browsers
+// =============================================================
+function init() {
+  setDateBar();
+  generateMenu(false);
+  wireEvents();
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', init);
+} else {
+  init();
+}
+</script>
+</body>
+</html>
